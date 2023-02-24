@@ -1,6 +1,6 @@
 # phpLDAPadmin
 
-<img src="https://user-images.githubusercontent.com/131527/221108115-5b24dcbc-d886-4542-8eb2-f67733e45b9d.png" style="height: 20em; float:right; margin-left:1em; margin-bottom: 1em; border:1px; border: 1px solid #555;">phpLDAPadmin (or PLA for short), is a Lightweight Directory Access Protocol (LDAP) server administration tool written in PHP, to help LDAP administrator's keep their data up to date.
+<img src="https://user-images.githubusercontent.com/131527/221108115-5b24dcbc-d886-4542-8eb2-f67733e45b9d.png" align="right" width="450">phpLDAPadmin (or PLA for short), is a Lightweight Directory Access Protocol (LDAP) server administration tool written in PHP, to help LDAP administrator's keep their data up to date.
 
 It's aim is to take away the complexity of updating LDAP servers.
 

@@ -20,6 +20,10 @@ With this tool, you can easily add, modify, and delete LDAP entries, as well as 
 
 The tool offers a graphical user interface, which means you can manage your LDAP directory without having to learn complex command-line interfaces. By using an LDAP administration tool, you can streamline your LDAP directory management tasks and improve your overall productivity."
 
+## Demo
+
+If you havent seen PLA yet, you are welcome to check out the [demo](https://demo.phpldapadmin.org).
+
 ## Development
 
 Version 2 is leveraging these awesome projects:

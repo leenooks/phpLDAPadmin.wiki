@@ -35,7 +35,7 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
 
    | Variable | Value | Default | Purpose |
    |---|---|---|---|
-   | APP_ENV | *(value from `artisan key:generate`)* | not defined | This is used to encrypt data used internally. It should only need to be set once for the life of the application |
+   | APP_KEY | *(value from `artisan key:generate`)* | not defined | This is used to encrypt data used internally. It should only need to be set once for the life of the application |
    | APP_TIMEZONE | *An applicable timezone* | UTC | This is used to timezone used, mostly for, logging. eg: `Australia/Melbourne` |
    | APP_URL | *http[s]://URL* | not defined | The URL used to get to your PLA instance, eg: `https://demo.phpldapadmin.org` |
    | LDAP_CACHE | true | false | We use internal caching to reduce the impact to your LDAP server, this enables that caching |

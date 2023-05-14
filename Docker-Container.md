@@ -29,7 +29,7 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
    base64:3JrewY/3wdVdjKKQxfyh7Zn1gqBzLJfCL3JLfY4n1p4=
    ```
 
-   In the above example, we'll need the `base64:3JrewY/3wdVdjKKQxfyh7Zn1gqBzLJfCL3JLfY4n1p4=` and that will be our `APP_ENV` environment variable.
+   In the above example, we'll need the `base64:3JrewY/3wdVdjKKQxfyh7Zn1gqBzLJfCL3JLfY4n1p4=` and that will be our `APP_KEY` environment variable.
 
 1. Start the container with the following environment variables:
 

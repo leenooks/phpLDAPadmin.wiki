@@ -43,6 +43,8 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
    | CACHE_DRIVER | *preferred caching driver* | file | You can use `memcached` here, memcached is included in the image |
    | MEMCACHED_START | TRUE or FALSE | [undefined] (false) | Whether to start memcached when the container starts. You'll need to set this to true, if your `CACHE_DRIVER` is set to `memcached` |
 
+   There are other variables you can set - they are listed [[Configuration Variables]].
+
 1. Include the relevant port mapping (docker's `-p` option, eg: `-p 80:80`. The internal `nginx` server will accept requests on port 80. You can run a proxy in front of PLA, if you want to provide `https` access to PLA (the PLA demo uses nginx in front of the container).
 
 1. You might to add some persistent mounts, so that user sessions and logging survives container restarts. You can add these 2 mounts as appropriate:

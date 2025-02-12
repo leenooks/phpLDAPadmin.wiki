@@ -60,8 +60,8 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
 
    | Container Path | Purpose |
    |---|---|
-   | /var/www/html/storage/framework/sessions | Maintains a user's session |
-   | /var/www/html/storage/logs | Debug log |
+   | /app/storage/framework/sessions | Maintains a user's session |
+   | /app/storage/logs | Debug log |
 
 1. Once your container is running, point your browser at the url/port (you define in the port mapping above) and you should be good to go
 

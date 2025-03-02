@@ -8,9 +8,9 @@ Conceived in 2002 by David Smith, it has been maintained by [Deon George](https:
 
 After a long hiatsus with PLA v1.2, v2 is currently being created, and is a complete re-write leveraging modern development techniques and technology that didnt exist in 2002.
 
-PLA v2 **IS NOT YET COMPLETE** so expect functionality to be missing, bugs to exist and things to be broken.
+PLA v2 is not a complete functional replacement for v1.2, however it is possible to create new LDAP entries and modify existing ones. More capabilities will be added over time, with the goal to have functional parity to what v1.2 provided.
 
-Maintaining the original goals of v1, PLA is designed to be compliant with LDAP RFCs, enabling it to be used with **any** LDAP server. If you come across an LDAP server, where PLA exhibits problems, please open a [github issue](https://github.com/leenooks/phpLDAPadmin/issues) with full details of the problem so that I can have it fixed.
+Maintaining the original goals of v1, PLA v2 is designed to be compliant with LDAP RFCs, enabling it to be used with **any** LDAP server. If you come across an LDAP server, where PLA exhibits problems, please open a [github issue](https://github.com/leenooks/phpLDAPadmin/issues) with full details of the problem so that it can be fixed.
 
 ## For fun, I asked ChatGPT to write an into...
 
@@ -30,6 +30,7 @@ Version 2 is leveraging these awesome projects:
 
 * Laravel [https://laravel.com](https://laravel.com)
 * adldap2/adldap2 [https://github.com/Adldap2/Adldap2](https://github.com/Adldap2/Adldap2)
+* FrankenPHP  [https://frankenphp.dev](https://frankenphp.dev)
 
 The UI interface is inspired by:
 

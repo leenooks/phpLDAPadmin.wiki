@@ -11,6 +11,7 @@ The following environment variables are available to tune your configuration (pa
 | CACHE_DRIVER | *preferred caching driver* | file | You can use `memcached` here, memcached is included in the image |
 | LDAP_ALLOW_GUEST | *true/false* | false | Used to determine if users must login with their own details instead of using *LDAP_USERNAME* to search the LDAP server<sup>[2]</sup>
 | LDAP_CACHE | *true/false* | false | We use internal caching to reduce the impact to your LDAP server, this enables that caching |
+| LDAP_CONNECTION | *string* | ldap | `app/config.php` can have definitions for multiple LDAP servers, this determines the default ldap server to use<sup>[3]</sup> |
 | LDAP_BASE_DN | *Base DN* | undefined | Base DN to your LDAP server, if unset, PLA will try to work it out |
 | LDAP_LOGIN_ATTR | *LDAP Attribute* | uid | Attribute used to login, if you dont want to use a DN<sup>[1]</sup> |
 | LDAP_LOGIN_ATTR_DESC | *Description of login attribute* | User ID | Shown in the login box, this is a friendly description for the login attribute |
@@ -25,3 +26,5 @@ The following environment variables are available to tune your configuration (pa
 **1** | Your LDAP server *LDAP_USERNAME* and *LDAP_PASSWORD* will need to be set - to enable searching the LDAP server to return the DN associated with the *LDAP_LOGIN_ATTR*. Only **one** result match must be returned with the query.
 
 **2** | Your LDAP server *LDAP_USERNAME* and *LDAP_PASSWORD* is mostly used to connect to your LDAP server and obtain the schema (it must have the access to read the schema). If you do use *LDAP_ALLOW_GUEST=TRUE*, then this LDAP_USERNAME will enable you to browse the LDAP tree and return records that this DN has access to. If *LDAP_ALLOW_GUEST=FALSE* (the default), then a login box will be presented. When *LDAP_LOGIN_ATTR* is not DN, then *LDAP_USERNAME* is used to search the directory to obtain the DN for the attribute value used enable logging into the LDAP server.
+
+**3** | PLA comes configured to connect to an LDAP server over an unsecure port `ldap`, a SSL enabled port `ldaps`, or with `starttls` (`STARTTLS` over an unsecure port). The hostname and port to connect to is configured with *LDAP_HOSTNAME*/*LDAP_PORT* respectively for the type of connection you want to use. (In PLA **v2.0.0** these values were called **openldap**/**openldaps**/**openldaptls** respectively, but will be changed to **ldap**/**ldaps**/**starttls** in **v2.0.1+**). See `app/config.php`.

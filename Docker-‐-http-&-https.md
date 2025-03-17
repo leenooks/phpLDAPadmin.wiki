@@ -1,6 +1,6 @@
 # Run PLA in docker
 
-Since PLA's docker container switched to using [FrankenPHP](/dunglas/frankenphp), it is possible to access with both http (unsecure) and https (secure) protocols directly by the container. The main advantage that FrankenPHP provided (over running nginx+fpm) was that it can handle ACME SSL certificates and their renewal without needing anything other tooling. You'll need to refer to documentation at [frankenphp.dev](https://frankenphp.dev/) for details and adjust the `/etc/caddy/Caddyfile` as appropriate. (These instructions do not cover that scenario.)
+Since PLA's docker container switched to using [FrankenPHP](/dunglas/frankenphp), it is possible to access with both http (unsecure) and https (secure) protocols directly by the container. The main advantage that FrankenPHP provided (over running nginx+fpm) was that it can handle ACME SSL certificates and their renewal without needing any other tooling. You'll need to refer to documentation at [frankenphp.dev](https://frankenphp.dev/) for details and adjust the `/etc/caddy/Caddyfile` as appropriate. (These instructions do not cover that scenario.)
 
 This page is a reference on how to run PLA with various web deployment configurations, namely: 
 

@@ -18,7 +18,7 @@ docker run -it -p 8080:8080 leenooks/phpldapadmin
 
 And point your browser at http://localhost:8080, and you should see the familiar PLA home or login page. If you want to use a different port, eg: port `80` instead of `8080`, then should change the `-p` option appropriately, eg: `-p 80:8080`.
 
-(You may need to start the container with some `-e` arguments, to tell it how to connect to your LDAP server. See [Configuration-Variables](Configuration-Variables).
+(You may need to start the container with some `-e` arguments, to tell it how to connect to your LDAP server. See [Configuration-Variables](Configuration-Variables).)
 
 ## Terminating HTTP(S) outside the container
 This setup, is probably a common set up for organisations, where an upstream http(s) server (eg: nginx) is terminating the HTTP(S) connection and proxying a connection to be container to deliver the content.

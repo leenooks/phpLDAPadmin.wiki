@@ -1,17 +1,17 @@
 # Docker Image
 
-PLA v2 is available on docker hub, you can find the image [here](https://hub.docker.com/r/leenooks/phpldapadmin).
+PLA v2 is available on docker hub, you can find the image [here](https://hub.docker.com/r/phpldapadmin/phpldapadmin).
 
 > *NOTE*: PHP v2 is still being developed, so the image on docker hub is a point in time of the development - it is not a fully functional release, but as development proceeds, its functionality will increase. When PLA v2 is ready, it will be available on docker hub with the `latest` release tag.
 
 ## Running the image
 
-1. First pull the image with `docker pull leenooks/phpldapadmin`
+1. First pull the image with `docker pull phpldapadmin/phpldapadmin`
 1. You can *optionally* (and **recommended**) choose to pass an encryption key to the container, which is used to encrypt Cookies and other items during your session with PLA. If you want to persist your encryption key, then you should perform this step.
 
    If you dont create an encryption key, one will be created for each time the container starts.
 
-   Creating a key is simple, using `docker run -it --rm leenooks/phpldapadmin:2.0.0-dev ./artisan key:generate --show`
+   Creating a key is simple, using `docker run -it --rm phpldapadmin/phpldapadmin ./artisan key:generate --show`
 
    The output will look something like this:
 

@@ -29,7 +29,7 @@ If you havent seen PLA yet, you are welcome to check out the [demo](https://demo
 Version 2 is leveraging these awesome projects:
 
 * Laravel [https://laravel.com](https://laravel.com)
-* adldap2/adldap2 [https://github.com/Adldap2/Adldap2](https://github.com/Adldap2/Adldap2)
+* directorytree/ldaprecord-laravel [https://github.com/directorytree/ldaprecord-laravel](https://github.com/directorytree/ldaprecord-laravel)
 * FrankenPHP  [https://frankenphp.dev](https://frankenphp.dev)
 
 The UI interface is inspired by:

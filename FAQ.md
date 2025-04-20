@@ -1,5 +1,3 @@
-# FAQ
-
 With PLA v2, there are some implementation considerations - especially for those who previously used PLA v1.
 
 ## I cannot login to PLA using `LDAP_LOGIN_ATTR` set to `dn`

@@ -189,10 +189,10 @@ Installing from source is by far the most complex. These instructions will help 
    Use the `composer fund` command to find out more!
    ```
     
-5. Copy `.env.example` to `.env` and make necessary changes, specifically setting `LDAP_HOST` and `APP_URL`
+5. Copy `.env.example` to `.env` and make necessary changes, specifically setting `APP_KEY`, `LDAP_HOST` and `APP_URL`
    Refer to [Configuration-Variables](Configuration-Variables) to see what variables you can set.
 
-5. Optionally run `./artisan ldap:test` to test that you can connect to your LDAP server.
+6. Optionally run `./artisan ldap:test` to test that you can connect to your LDAP server.
 
    ```
    6c6d03dce5a6:/var/www/html$ ./artisan ldap:test
@@ -208,5 +208,5 @@ Installing from source is by far the most complex. These instructions will help 
    +------------+------------+------------------+-------------------------+---------------+
    ```
    
-5. Configure your webserver root, using `/var/www/html/public` as the root directory.
-6. Point your browser at your server, and you should get either a login or the home page (depending on the setting of `LDAP_ALLOW_GUEST`)
+7. Configure your webserver root, using `/var/www/html/public` as the root directory.
+8. Point your browser at your server, and you should get either a login or the home page (depending on the setting of `LDAP_ALLOW_GUEST`)

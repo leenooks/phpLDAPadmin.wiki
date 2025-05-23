@@ -3,24 +3,23 @@ The following environment variables are available to tune your configuration (pa
 | Variable | Value | Default | Purpose |
 |---|---|---|---|
 | **Required Variables** |
-| APP_KEY | *(value from `artisan key:generate`)* | not defined | This is used to encrypt data used internally. It should only need to be set once for the life of the application |
+| APP_KEY | *(value from `artisan key:generate`)* | not defined | This is used to encrypt data used internally. It should only need to be set once for the life of the application. It is in the format of `base64:...` |
 | APP_URL | *http[s]://URL* | not defined | The URL used to get to your PLA instance, eg: `https://demo.phpldapadmin.org` |
-| LDAP_HOST | *hostname to your LDAP server* | not defined | A resolvable hostname to your LDAP server |
+| LDAP_HOST | *hostname to your LDAP server* | not defined | A resolvable hostname to your LDAP server eg: `my.ldap.server.org` |
 | **Other Optional Variables** |
-| APP_TIMEZONE | *An applicable timezone* | UTC | This is used to timezone used, mostly for, logging. eg: `Australia/Melbourne` |
-| CACHE_DRIVER | *preferred caching driver* | file | You can use `memcached` here, memcached is included in the image |
-| LDAP_ALLOW_GUEST | *true/false* | false | Used to determine if users must login with their own details instead of using *LDAP_USERNAME* to search the LDAP server<sup>[2]</sup>
+| APP_TIMEZONE | *An applicable timezone* | UTC | This timezone used, mostly for, logging. eg: `Australia/Melbourne` |
+| CACHE_DRIVER | *preferred caching driver* | file | The driver used for LDAP caching - you can use `memcached` here. Look at `config/cache.php` for other possible drivers |
+| LDAP_ALLOW_GUEST | *true/false* | false | Used to determine if users *must* login with their own details to use PLA. When true, the tree will be searched using *LDAP_USERNAME* to search the LDAP server and populate entries<sup>[2]</sup>
 | LDAP_CACHE | *true/false* | false | We use internal caching to reduce the impact to your LDAP server, this enables that caching |
-| LDAP_CONNECTION | *string* | ldap | `config/ldap.php` can have definitions for multiple LDAP servers, this determines the default ldap server to use<sup>[3]</sup> |
+| LDAP_CONNECTION | *string* | ldap | `config/ldap.php` can have definitions for multiple LDAP servers or configurations that use `ldaps` or `starttls`. This determines the ldap server configuration to use<sup>[3]</sup> |
 | LDAP_BASE_DN | *Base DN* | undefined | Base DN to your LDAP server, if unset, PLA will try to work it out |
-| LDAP_LOGIN_ATTR | *LDAP Attribute* | uid | Attribute used to login, if you dont want to use a DN<sup>[1]</sup> |
-| LDAP_LOGIN_ATTR_DESC | *Description of login attribute* | User ID | Shown in the login box, this is a friendly description for the login attribute |
-| LDAP_LOGIN_OBJECTCLASS | *comma delimited list of objectclasses* | posixAccount | Objectclass that must be on the user's DN to login. This is a comma delimited list, but any match is sufficient to login, eg: *posixAccount,inetOrgPerson* <sup>[4]</sup>|
-| LDAP_NAME | *text* | LDAP Server | Free form text name for your ldap server |
-| LDAP_PORT | *int* | 389 | TCP port used to query ldap server |
-| LDAP_PASSWORD | *text* | undefined | Password to ldap server<sup>[2]</sup> |
-| LDAP_USERNAME | *dn* | undefined | Authentication DN to connect to ldap server<sup>[2]</sup> |
-| MEMCACHED_START | *TRUE* or *FALSE* | [undefined] (false) | Whether to start memcached when the container starts. You'll need to set this to true, if your `CACHE_DRIVER` is set to `memcached` |
+| LDAP_LOGIN_ATTR | *LDAP Attribute* | uid | Attribute used to login in the login form, if you dont want to use a DN<sup>[1]</sup> |
+| LDAP_LOGIN_ATTR_DESC | *Description of login attribute* | User ID | A description to show when `LDAP_LOGIN_ATTR` is used (in the login box), this is a friendly description |
+| LDAP_LOGIN_OBJECTCLASS | *comma delimited list of objectclasses* | posixAccount | Objectclass that must be on the user's DN to login. This is a comma delimited list, but any matched objectclass is sufficient to login, eg: *posixAccount,inetOrgPerson* the user can login if they have posixAccount *OR* inetOrgPerson <sup>[4]</sup>|
+| LDAP_NAME | *text* | LDAP Server | Free form text name for your ldap server, eg: `ACME Server` |
+| LDAP_PORT | *int* | 389 | TCP port used to query ldap server. You may need to change this if your `LDAP_CONNECTION` refers to a server on a non-standard port, or a SSL enabled port |
+| LDAP_PASSWORD | *text* | undefined | Password to ldap server<sup>[2]</sup>, eg: `mypassword` |
+| LDAP_USERNAME | *dn* | undefined | Authentication DN to connect to ldap server<sup>[2]</sup>, eg: `cn=Admin,dc=Test` |
 
 ---
 **1** | Your LDAP server *LDAP_USERNAME* and *LDAP_PASSWORD* will need to be set - to enable searching the LDAP server to return the DN associated with the *LDAP_LOGIN_ATTR*. Only **one** result match must be returned with the query.

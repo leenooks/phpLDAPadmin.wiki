@@ -1,6 +1,6 @@
 With PLA v2, there are some implementation considerations - especially for those who previously used PLA v1.
 
-## I cannot login to PLA using `LDAP_LOGIN_ATTR` set to `dn`
+## I cannot login to PLA [`LDAP_LOGIN_ATTR` set to `dn`]
 
 **NOTE**: This specifically applies if you are attempting logging in with the `rootdn` and the relevant password. This applies to `openldap` but may apply to other LDAP servers.
 
@@ -30,3 +30,30 @@ You can see from `op=0` that the BIND was successful - so a correct password was
 However, for `op=1` PLA is performing a query to retrieve the entry for `cn=admin,dc=Test`, which fails `err=32`, where this error corresponds to the error `no such object`.
 
 In PLA v2, in order for a user to login to the LDAP server, there must be an existing entry already defined in the server for the user to login. The `rootdn` cannot be used, as the object doesnt exist.
+
+## I cannot login to PLA [`LDAP_USERNAME` empty (anonymous bind)]
+
+If you choose not to use `LDAP_USERNAME` and `LDAP_PASSWORD` in your configuration, so that PLA browses your LDAP server with an anoymous bind by default, then you'll need to make sure that anonymous can:
+
+* Search the LDAP server and find entires.
+* If you specify `LDAP_LOGIN_ATTR` that is an attribute (eg: `uid`) and not `dn` (for DN logins), then anonymous bind searches will need to be  able to search those attributes,
+* When a search is performed, the results include `objectclass` values unless:
+  * unless you override `config/pla.php` and change `LDAP_LOGIN_OBJECTCLASS` to be blank, OR
+  * change `config/auth.php` and disable `App\Ldap\Rules\LoginObjectclassRule::class` from `providers.ldap.rules.`
+
+In the example below, if user bart attempted to login and supplied the correct password, he would not be successful because `objectclass` is not being returned by anonymous query.
+
+```
+> ldapsearch -vxh localhost -b 'ou=People,o=Simpsons' -s sub
+
+# Bart Simpson, People, Simpsons
+dn: cn=Bart Simpson,ou=People,o=Simpsons
+cn: Bart Simpson
+gidNumber: 1000
+givenName: Bart
+homeDirectory: /home/users/simpsons/bart
+mail: bart.simpson@example.com
+sn: Simpson
+uid: bart
+uidNumber: 1000
+```

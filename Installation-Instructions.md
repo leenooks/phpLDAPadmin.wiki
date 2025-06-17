@@ -189,7 +189,7 @@ Installing from source is by far the most complex. These instructions will help 
    Use the `composer fund` command to find out more!
    ```
     
-5. Copy `.env.example` to `.env` and make necessary changes, specifically setting `APP_KEY`, `LDAP_HOST` and `APP_URL`
+5. Copy `.env.example` to `.env` and make necessary changes, specifically setting `APP_KEY`, `LDAP_HOST` and if required `LDAP_PORT`
    Refer to [Configuration-Variables](Configuration-Variables) to see what variables you can set.
 
 6. Optionally run `./artisan ldap:test` to test that you can connect to your LDAP server.

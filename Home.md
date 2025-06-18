@@ -1,4 +1,9 @@
 # phpLDAPadmin
+![GitHub commit activity](https://img.shields.io/github/commit-activity/m/leenooks/phpldapadmin)
+![Docker Pulls](https://img.shields.io/docker/pulls/phpldapadmin/phpldapadmin) 
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/leenooks/phpldapadmin/total)
+![GitHub Release Date](https://img.shields.io/github/release-date/leenooks/phpldapadmin)
+![GitHub commits since latest release](https://img.shields.io/github/commits-since/leenooks/phpldapadmin/latest)
 
 <img align="right" width="450" alt="PLA-home" src="https://github.com/user-attachments/assets/f04aa271-901e-424e-ba43-afaadf2b6441" />
 

@@ -69,10 +69,10 @@ As per above, you cannot login to an LDAP server, using the `rootdn` - because i
 
 ### Steps
 1. Edit your PLA `.env` file (or set the appropriate variables - see [Configuration Variables](/leenooks/phpLDAPadmin/wiki/Configuration-Variables) for more information.
-  * LDAP_USERNAME set this to your `rootdn`
-  * LDAP_PASSWORD set this to your `rootdn`'s password
-  * LDAP_ALLOW_GUEST set to `true`
-2. Browse to PLA's root URL, you are actually logged in as the `rootdn` and you should be able to browse the tree. **DONT** try and login, you are already logged in - it will only fail. The `rootdn` has full access to the server and can create/delete details in its namespace.
+  * `LDAP_USERNAME` set this to your `rootdn`
+  * `LDAP_PASSWORD` set this to your `rootdn`'s password
+  * `LDAP_ALLOW_GUEST` set to `true`
+2. Browse to PLA's root URL, you are actually logged in as the `rootdn` and you should be able to browse the tree. **DONT** try and login, you are already logged in - it will only fail. The `rootdn` has full access to the server and can create/delete details in the namespace it is the rootdn for.
 3. Create your LDAP hierarchy, including your desired admin user
 4. Re-edit your `.env` file, and
    * Set `LDAP_ALLOW_GUEST` to `false`

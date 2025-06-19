@@ -76,7 +76,7 @@ As per above, you cannot login to an LDAP server, using the `rootdn` - because i
 3. Create your LDAP hierarchy, including your desired admin user
 4. Re-edit your `.env` file, and
    * Set `LDAP_ALLOW_GUEST` to `false`
-   * Review your setting for `LDAP_LOGIN_ATTR` - it defaults to `uid` so your ldap server that you created in step3 *must* have a `uid` attribute if you leave this. You can change it to `dn`, `mail` or any other attribute you want. (It should represent a unique value for the attribute in your tree.)
+   * Review your setting for `LDAP_LOGIN_ATTR` - it defaults to `uid` so your ldap server that you created in step 3 *must* have a `uid` attribute if you leave this. You can change it to `dn`, `mail` or any other attribute you want. (It should represent a unique value for the attribute in your tree.)
    * If you change `LDAP_LOGIN_ATTR` also adjust `LDAP_LOGIN_ATTR_DESC` as appropriate
    * Review your setting for `LDAP_LOGIN_OBJECTCLASS` - it defaults to `posixAccount`, which means your user that you created in step 3 must have a `objectclass` with `posixAccount`
    * You may also want to change `LDAP_USERNAME` and `LDAP_PASSWORD` - you can set them to blank values if you want PLA to use anonymous queries when a user isnt logged in. (Your ACLs will need to allow anonymous to query the server to find the user DN when that user is logging in.)

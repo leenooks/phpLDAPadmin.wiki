@@ -80,3 +80,4 @@ As per above, you cannot login to an LDAP server, using the `rootdn` - because i
    * If you change `LDAP_LOGIN_ATTR` also adjust `LDAP_LOGIN_ATTR_DESC` as appropriate
    * Review your setting for `LDAP_LOGIN_OBJECTCLASS` - it defaults to `posixAccount`, which means your user that you created in step 3 must have a `objectclass` with `posixAccount`
    * You may also want to change `LDAP_USERNAME` and `LDAP_PASSWORD` - you can set them to blank values if you want PLA to use anonymous queries when a user isnt logged in. (Your ACLs will need to allow anonymous to query the server to find the user DN when that user is logging in.)
+5. You may want to create your ACLs, to elevate your administrator user, and restrict what regular user's can do - that is LDAP server specific, so refer to your LDAP servers' manual for details.

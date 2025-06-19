@@ -31,7 +31,7 @@ However, for `op=1` PLA is performing a query to retrieve the entry for `cn=admi
 
 In PLA v2, in order for a user to login to the LDAP server, there must be an existing entry already defined in the server for the user to login. The `rootdn` cannot be used, as the object doesnt exist.
 
-See [first time setup](#how-do-i-create-an-administrator-user) to create an administrator user.
+See [first time setup](#first-time-setup---how-do-i-create-an-administrator-user) to create an administrator user.
 
 ## I cannot login to PLA [`LDAP_USERNAME` empty (anonymous bind)]
 
@@ -60,7 +60,7 @@ uid: bart
 uidNumber: 1000
 ```
 
-## How do I create an administrator user?
+## First time setup - how do I create an administrator user?
 As per above, you cannot login to an LDAP server, using the `rootdn` - because it doesnt exist (and PLA needs the user to exist in the LDAP server in order to login).
 
 ### Background

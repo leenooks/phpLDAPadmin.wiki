@@ -31,6 +31,8 @@ However, for `op=1` PLA is performing a query to retrieve the entry for `cn=admi
 
 In PLA v2, in order for a user to login to the LDAP server, there must be an existing entry already defined in the server for the user to login. The `rootdn` cannot be used, as the object doesnt exist.
 
+See [first time setup](#how-do-i-create-an-administrator-user) to create an administrator user.
+
 ## I cannot login to PLA [`LDAP_USERNAME` empty (anonymous bind)]
 
 If you choose not to use `LDAP_USERNAME` and `LDAP_PASSWORD` in your configuration, so that PLA browses your LDAP server with an anoymous bind by default, then you'll need to make sure that anonymous can:
@@ -57,3 +59,24 @@ sn: Simpson
 uid: bart
 uidNumber: 1000
 ```
+
+## How do I create an administrator user?
+As per above, you cannot login to an LDAP server, using the `rootdn` - because it doesnt exist (and PLA needs the user to exist in the LDAP server in order to login).
+
+### Background
+* You've just installed an LDAP server, and have it running. (You will need the `rootdn` and `password`).
+* You've just installed PLA. (You will need to configure it with a temporary configuration.)
+
+### Steps
+1. Edit your PLA `.env` file (or set the appropriate variables - see [Configuration Variables](/leenooks/phpLDAPadmin/wiki/Configuration-Variables) for more information.
+  * LDAP_USERNAME set this to your `rootdn`
+  * LDAP_PASSWORD set this to your `rootdn`'s password
+  * LDAP_ALLOW_GUEST set to `true`
+2. Browse to PLA's root URL, you are actually logged in as the `rootdn` and you should be able to browse the tree. **DONT** try and login, you are already logged in - it will only fail. The `rootdn` has full access to the server and can create/delete details in its namespace.
+3. Create your LDAP hierarchy, including your desired admin user
+4. Re-edit your `.env` file, and
+   * Set `LDAP_ALLOW_GUEST` to `false`
+   * Review your setting for `LDAP_LOGIN_ATTR` - it defaults to `uid` so your ldap server that you created in step3 *must* have a `uid` attribute if you leave this. You can change it to `dn`, `mail` or any other attribute you want. (It should represent a unique value for the attribute in your tree.)
+   * If you change `LDAP_LOGIN_ATTR` also adjust `LDAP_LOGIN_ATTR_DESC` as appropriate
+   * Review your setting for `LDAP_LOGIN_OBJECTCLASS` - it defaults to `posixAccount`, which means your user that you created in step 3 must have a `objectclass` with `posixAccount`
+   * You may also want to change `LDAP_USERNAME` and `LDAP_PASSWORD` - you can set them to blank values if you want PLA to use anonymous queries when a user isnt logged in. (Your ACLs will need to allow anonymous to query the server to find the user DN when that user is logging in.)

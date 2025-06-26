@@ -11,7 +11,7 @@ You can set these values in your `.env` file, or as a variable to the environmen
 | APP_TIMEZONE | *An applicable timezone* | UTC | This timezone used, mostly for, logging. eg: `Australia/Melbourne` |
 | CACHE_DRIVER | *preferred caching driver* | file | The driver used for LDAP caching - you can use `memcached` here. Look at `config/cache.php` for other possible drivers |
 | LDAP_ALLOW_GUEST | *true/false* | false | Used to determine if users *must* login with their own details to use PLA. When true, the tree will be searched using *LDAP_USERNAME* to search the LDAP server and populate entries<sup>[2]</sup>
-| LDAP_BASE_DN | *comma delimited list of Base DNs* | undefined | Base DN(s) to your LDAP server, if unset, PLA will try to work it out. (v2.2+) *note*: these DNs must exist if defined |
+| LDAP_BASE_DN | *colon delimited list of Base DNs* | undefined | Base DN(s) to your LDAP server, if unset, PLA will try to work it out. (v2.2+) *note*: these DNs must exist if defined |
 | LDAP_CACHE | *true/false* | false | We use internal caching to reduce the impact to your LDAP server, this enables that caching |
 | LDAP_CONNECTION | *string* | ldap | `config/ldap.php` can have definitions for multiple LDAP servers or configurations that use `ldaps` or `starttls`. This determines the ldap server configuration to use<sup>[3]</sup> |
 | LDAP_LOGIN_ATTR | *LDAP Attribute* | uid | Attribute used to login in the login form, if you dont want to use DNs as the login name<sup>[1]</sup>. This can be any valid LDAP Attribute, or `DN` to force using the full DN to login. |

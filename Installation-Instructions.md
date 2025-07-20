@@ -72,7 +72,8 @@ PLA is available from these distributions aready (there may be others):
 | Distribution |
 | --- |
 | [ArchLinux](https://archlinux.org/packages/extra/any/phpldapadmin) |
-| [AltLinux](https://packages.altlinux.org/en/sisyphus/srpms/phpldapadmin/) |
+| [AltLinux](https://packages.altlinux.org/en/sisyphus/srpms/phpldapadmin) |
+| [Manjaro](https://manjaristas.org/branch_compare?q=phpldapadmin) |
 
 (If it is available elsewhere, let me know and I'll add it here.)
 

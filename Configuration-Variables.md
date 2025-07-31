@@ -8,9 +8,11 @@ You can set these values in your `.env` file, or as a variable to the environmen
 | APP_KEY | *(value from `artisan key:generate`)* | not defined | This is used to encrypt data used internally. It should only need to be set once for the life of the application. It is in the format of `base64:...` |
 | LDAP_HOST | *hostname to your LDAP server* | not defined | A resolvable hostname to your LDAP server eg: `my.ldap.server.org` |
 | **Other Optional Variables** |
+| APP_DEBUG | *true/false* | false | Whether to display a PHP stack trace when an error occurs, instead of a generic error "500" page |
 | APP_TIMEZONE | *An applicable timezone* | UTC | This timezone used, mostly for, logging. eg: `Australia/Melbourne` |
 | CACHE_DRIVER | *preferred caching driver* | file | The driver used for LDAP caching - you can use `memcached` here. Look at `config/cache.php` for other possible drivers |
 | LDAP_ALLOW_GUEST | *true/false* | false | Used to determine if users *must* login with their own details to use PLA. When true, the tree will be searched using *LDAP_USERNAME* to search the LDAP server and populate entries<sup>[2]</sup>
+| LDAP_ALERT_ROOTDN | *true/false* | true | Suppress displaying a detailed error message when logging in with the `rootdn` |
 | LDAP_BASE_DN | *colon delimited list of Base DNs* | undefined | Base DN(s) to your LDAP server, if unset, PLA will try to work it out. (v2.2+) *note*: these DNs must exist if defined |
 | LDAP_CACHE | *true/false* | false | We use internal caching to reduce the impact to your LDAP server, this enables that caching |
 | LDAP_CONNECTION | *string* | ldap | `config/ldap.php` can have definitions for multiple LDAP servers or configurations that use `ldaps` or `starttls`. This determines the ldap server configuration to use<sup>[3]</sup> |
@@ -21,6 +23,7 @@ You can set these values in your `.env` file, or as a variable to the environmen
 | LDAP_PORT | *int* | 389 | TCP port used to query ldap server. You may need to change this if your `LDAP_CONNECTION` refers to a server on a non-standard port, or a SSL enabled port |
 | LDAP_PASSWORD | *text* | undefined | Password to ldap server<sup>[2]</sup>, eg: `mypassword` |
 | LDAP_USERNAME | *dn* | undefined | Authentication DN to connect to ldap server<sup>[2]</sup>, eg: `cn=Admin,dc=Test` |
+| LOG_CHANNEL | *preferred logging* | stack | Determine where to send logging, take a look at `config/logging.php` |
 
 ---
 **1** | Your LDAP server *LDAP_USERNAME* and *LDAP_PASSWORD* will need to be set - to enable searching the LDAP server to return the DN associated with the *LDAP_LOGIN_ATTR*. Only **one** result match must be returned with the query.

@@ -7,7 +7,7 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
 1. First pull the image with `docker pull phpldapadmin/phpldapadmin`
 1. You can *optionally* (and **recommended**) choose to pass an encryption key to the container, which is used to encrypt Cookies and other items during your session with PLA. If you want to persist your encryption key, then you should perform this step.
 
-   If you dont create an encryption key, one will be created for each time the container starts.
+   If you dont create an encryption key, one will be created each time the container starts.
 
    Creating a key is simple, using `docker run -it --rm phpldapadmin/phpldapadmin ./artisan key:generate --show`
 
@@ -32,7 +32,7 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
    base64:3JrewY/3wdVdjKKQxfyh7Zn1gqBzLJfCL3JLfY4n1p4=
    ```
 
-   In the above example, we'll need the `base64:3JrewY/3wdVdjKKQxfyh7Zn1gqBzLJfCL3JLfY4n1p4=` and that should be used with your `APP_KEY` environment variable.
+   In the above example, you'll need the `base64:3JrewY/3wdVdjKKQxfyh7Zn1gqBzLJfCL3JLfY4n1p4=` and that should be used with your `APP_KEY` environment variable.
 
 1. You can tune the container with the following environment variables:
 
@@ -45,7 +45,7 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
    | CACHE_DRIVER | *preferred caching driver* | file | You can use `memcached` here. If you use `memcached`, then you'll need to start a another container, and provide the connection information to it (see below)|
    | MEMCACHED_HOST | *hostname/IP address*  | [undefined]| If you use `memcached` for CACHE_DRIVER, this is the hostname/IP address to connect to the remote memcached instance.|
    | MEMCACHED_PORT | *tcp port*  | 11211 | If you use `memcached` for CACHE_DRIVER, this is the port used to connect to memcached.|
-   | SERVER_NAME | *ip address/port* | :8080 | Use this to control the port that frankenphp access connections inside the container.|
+   | SERVER_NAME | *ip address/port* | :8080 | Use this to control the port that frankenphp listens for connections inside the container.|
 
    (*) Required
 
@@ -53,7 +53,7 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
 
 1. Include the relevant port mapping (docker's `-p` option, eg: `-p 80:8080`. frankenphp is by default running as non-root and will accept requests on port 8080. You can run a proxy in front of PLA, if you want to provide `https` access to PLA and terminate your HTTPS connections externally (the PLA demo uses nginx in front of the container).
 
-1. You might to add some persistent mounts, so that user sessions and logging survives container restarts. You can add these 2 mounts as appropriate:
+1. You might like to add some persistent mounts, so that user sessions and logging survives container restarts. You can add these 2 mounts as appropriate:
 
    | Container Path | Purpose |
    |---|---|
@@ -62,4 +62,4 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
 
 1. Once your container is running, point your browser at the url/port (you define in the port mapping above) and you should be good to go
 
-> NOTE: PLA assumes it can query your LDAP server using an anonymous bind to get schema information *and* to find users via an LDAP query to use the DN for authentication. If you are using `mail` (email) address to login, it is assumed that the email values can be found via an anonymous bind query.
+> NOTE: PLA assumes it can query your LDAP server using the credentials provided in `LDAP_USERNAME`/`LDAP_PASSWORD`, or if unset an anonymous bind to get schema information *and* to find users via an LDAP query to use the DN for authentication. If, for example, you are using `mail` (email) address to login, it is assumed that the email values can be found via that query.

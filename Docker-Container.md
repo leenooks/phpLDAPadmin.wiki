@@ -2,8 +2,6 @@
 
 PLA v2 is available on docker hub, you can find the image [here](https://hub.docker.com/r/phpldapadmin/phpldapadmin).
 
-> *NOTE*: PHP v2 is still being developed, so the image on docker hub is a point in time of the development - it is not a fully functional release, but as development proceeds, its functionality will increase. When PLA v2 is ready, it will be available on docker hub with the `latest` release tag.
-
 ## Running the image
 
 1. First pull the image with `docker pull phpldapadmin/phpldapadmin`

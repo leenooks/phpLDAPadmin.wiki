@@ -42,7 +42,6 @@ PLA v2 is available on docker hub, you can find the image [here](https://hub.doc
    |---|---|---|---|
    | APP_KEY | *(value from `artisan key:generate --show`)* | [auto created] | This is used to encrypt data used internally. It is recommended to create your persistent key using the steps above.|
    | APP_TIMEZONE | *An applicable timezone* | UTC | This is used to timezone used, mostly for, logging. eg: `Australia/Melbourne`|
-   | APP_URL | *http[s]://URL* | [undefined] | The URL used to get to your PLA instance, eg: `https://demo.phpldapadmin.org`|
    | LDAP_CACHE | true | false | We use internal caching to reduce the impact to your LDAP server, this enables that caching |
    | LDAP_HOST (*) | *hostname/IP address* | [undefined] | A resolvable hostname or IP address to your LDAP server. PLA will connect to this server (over TCPIP, thus remotely).|
    | CACHE_DRIVER | *preferred caching driver* | file | You can use `memcached` here. If you use `memcached`, then you'll need to start a another container, and provide the connection information to it (see below)|

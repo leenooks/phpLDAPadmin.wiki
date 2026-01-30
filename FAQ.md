@@ -1,5 +1,16 @@
 With PLA v2, there are some implementation considerations - especially for those who previously used PLA v1.
 
+## My issues are not covered below, how can I debug whats going on?
+
+There are 3 things you should look at to debug what's going on:
+
+1. Perform the query with an ldap client (like `ldapsearch`) and see if you are getting the results you expected.
+   If you are performing queries as anonymous, ensure your `ldapsearch` query is using anonymous as well. Likewise, if you are doing queries as an authed user, ensure your `lpapsearch` query is perform it as that user too.
+
+2. Look at the debugging log of your LDAP server. You may need to turn it on, or turn it up and re-do the query
+
+3. Look at the log for PLA, its stored in `storage/logs`. By default PLA doesnt have full debugging enabled, so you may need to enable that if you are not seeing your problem in the log. Set `LOG_LEVEL=debug` in your `.env` file.  
+
 ## I cannot login to PLA [`LDAP_LOGIN_ATTR` set to `dn`]
 
 **NOTE**: This specifically applies if you are attempting logging in with the `rootdn` and the relevant password. This applies to `openldap` but may apply to other LDAP servers.

@@ -23,14 +23,12 @@ And point your browser at http://localhost:8080, and you should see the familiar
 ## Terminating HTTPS inside the container
 Refer to documentation at [frankenphp.dev](https://frankenphp.dev/) for details and adjust the `/etc/caddy/Caddyfile` as appropriate
 
-## Terminating HTTP(S) outside the container
+# Run PLA in behind a proxy with HTTP(S)
 This setup, is probably a common set up for organisations, where an upstream http(s) server (eg: nginx) is terminating the HTTP(S) connection and proxying a connection to be container to deliver the content.
 
 What's important here, is the backend container (pla) can be running on an unsecure port (eg: 8080) while the frontend container handles both unsecure http (port 80) and https (port 443) connections. It is OK for the backend to be using unsecure ports given that the connection from the frontend container (nginx) may be on the same host, or via a docker vxlan (used by docker swarm/kubernetes).
 
 The [demo site](https://demo.phplpdadmin.org) uses this configuration, where the frontend container (nginx) and the backend container (pla) are both running in a docker swarm. Thus nginx answers the http (port 80) and https (port 443) traffic and forwards that connection to pla on port 8080.
-
-# Run PLA in behind a proxy
 
 ## mininmal `nginx` config:
 

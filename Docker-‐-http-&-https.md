@@ -20,6 +20,9 @@ And point your browser at http://localhost:8080, and you should see the familiar
 
 (You may need to start the container with some `-e` arguments, to tell it how to connect to your LDAP server. See [Configuration-Variables](Configuration-Variables).)
 
+## Terminating HTTPS inside the container
+Refer to documentation at [frankenphp.dev](https://frankenphp.dev/) for details and adjust the `/etc/caddy/Caddyfile` as appropriate
+
 ## Terminating HTTP(S) outside the container
 This setup, is probably a common set up for organisations, where an upstream http(s) server (eg: nginx) is terminating the HTTP(S) connection and proxying a connection to be container to deliver the content.
 
@@ -27,7 +30,9 @@ What's important here, is the backend container (pla) can be running on an unsec
 
 The [demo site](https://demo.phplpdadmin.org) uses this configuration, where the frontend container (nginx) and the backend container (pla) are both running in a docker swarm. Thus nginx answers the http (port 80) and https (port 443) traffic and forwards that connection to pla on port 8080.
 
-### mininmal `nginx` config:
+# Run PLA in behind a proxy
+
+## mininmal `nginx` config:
 
 ```
 # NGINX direct to HTTP server
@@ -52,7 +57,7 @@ server {
 
 or if you want to use caddy instead
 
-### minimal `caddy` config
+## minimal `caddy` config
 
 ```
 # CADDY direct to HTTP server
@@ -67,3 +72,13 @@ demo.phpldapadmin.org {
 
         import docker-proxy pla_web:8080
 }
+```
+
+## Running PLA in a subpath
+If you want to run pla in a subpath, example `http(s)://my.web.site/phpldapadmin`, then all you need to do is have your proxy server pass the `X-Forwarded-Prefix` header. 
+
+For example, for NGINX:
+
+```
+proxy_set_header X-Forwarded-Prefix /phpldapadmin;
+```

@@ -78,5 +78,8 @@ If you want to run pla in a subpath, example `http(s)://my.web.site/phpldapadmin
 For example, for NGINX:
 
 ```
+...
+rewrite /phpldapadmin/(.*) /$1 break;
 proxy_set_header X-Forwarded-Prefix /phpldapadmin;
+...
 ```

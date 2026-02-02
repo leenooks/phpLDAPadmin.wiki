@@ -13,8 +13,17 @@ There are 3 things you should look at to debug what's going on:
 
 Additionally, there is a demo for most servers available at https://phpldapadmin.org. Retry your operation using a demo server - this may help eliminate whether the problem is related to your environment.
 
-If you think you have found a bug, then
+If you think you have found a bug, and can provide detailed instructions so that it can be reproduced, please open an [issue](/leenooks/phpLDAPadmin/issues) and provide those details.
 
+Before opening a ticket, please check to see if it hasn't already been reported, and if it has, please provide any additional information that will help it be fixed.
+
+TIP: Issues opened with:
+
+* details enabling the problem to be reproduced,
+* including (if appropriate) an LDIF with the data that exhibits the problem,
+* a patch (or a git pull request) to fix the problem
+
+will be looked at first :)
 
 ## I cannot login to PLA [`LDAP_LOGIN_ATTR` set to `dn`]
 

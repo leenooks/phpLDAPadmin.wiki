@@ -11,6 +11,11 @@ There are 3 things you should look at to debug what's going on:
 
 3. Look at the log for PLA, its stored in `storage/logs`. By default PLA doesnt have full debugging enabled, so you may need to enable that if you are not seeing your problem in the log. Set `LOG_LEVEL=debug` in your `.env` file.  
 
+Additionally, there is a demo for most servers available at https://phpldapadmin.org. Retry your operation using a demo server - this may help eliminate whether the problem is related to your environment.
+
+If you think you have found a bug, then
+
+
 ## I cannot login to PLA [`LDAP_LOGIN_ATTR` set to `dn`]
 
 **NOTE**: This specifically applies if you are attempting logging in with the `rootdn` and the relevant password. This applies to `openldap` but may apply to other LDAP servers.

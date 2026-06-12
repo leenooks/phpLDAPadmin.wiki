@@ -69,11 +69,13 @@ Refer to your operating system package manager for instructions.
 PLA is available from these distributions aready (there may be others):
 
 
-| Distribution |
-| --- |
-| [ArchLinux](https://archlinux.org/packages/extra/any/phpldapadmin) |
-| [AltLinux](https://packages.altlinux.org/en/sisyphus/srpms/phpldapadmin) |
-| [Manjaro](https://manjaristas.org/branch_compare?q=phpldapadmin) |
+| Distribution | |
+| --- | - |
+| [AltLinux](https://packages.altlinux.org/en/sisyphus/srpms/phpldapadmin) | [![ALT Sisyphus package](https://repology.org/badge/version-for-repo/altsisyphus/phpldapadmin.svg)](https://repology.org/project/phpldapadmin/versions) |
+| [ArchLinux](https://archlinux.org/packages/extra/any/phpldapadmin) | [![Arch Linux package](https://repology.org/badge/version-for-repo/arch/phpldapadmin.svg)](https://repology.org/project/phpldapadmin/versions) |
+| [Manjaro](https://manjaristas.org/branch_compare?q=phpldapadmin) | [![Manjaro Stable package](https://repology.org/badge/version-for-repo/manjaro_stable/phpldapadmin.svg)](https://repology.org/project/phpldapadmin/versions) |
+| [OpenMamba](https://openmamba.org/en/rpms/base/?sort=buildtime&order=desc&q=phpldapadmin&arch%5B%5D=src) | [![OpenMamba package](https://repology.org/badge/version-for-repo/openmamba/phpldapadmin.svg)](https://repology.org/project/phpldapadmin/versions) |
+| [Parabola](https://www.parabola.nu/packages/?q=phpldapadmin) | [![Parabola package](https://repology.org/badge/version-for-repo/parabola/phpldapadmin.svg)](https://repology.org/project/phpldapadmin/versions) |
 
 (If it is available elsewhere, let me know and I'll add it here.)
 

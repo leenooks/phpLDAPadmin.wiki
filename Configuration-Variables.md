@@ -23,7 +23,7 @@ You can set these values in your `.env` file, or as a variable to the environmen
 | LDAP_NAME | *text* | LDAP Server | Free form text name for your ldap server, eg: `ACME Server` |
 | LDAP_PORT | *int* | 389 | TCP port used to query ldap server. You may need to change this if your `LDAP_CONNECTION` refers to a server on a non-standard port, or a SSL enabled port |
 | LDAP_PASSWORD | *text* | undefined | Password to ldap server<sup>[2]</sup>, eg: `mypassword` |
-| LDAP_PASSWORD_ENC | boolean | FALSE | The password stored in `LDAP_PASSWORD` has been stored encrypted by `APP_KEY` |
+| LDAP_PASSWORD_ENC | boolean | FALSE | The password stored in `LDAP_PASSWORD` has been stored encrypted by `APP_KEY` (available >2.3.11)|
 | LDAP_USERNAME | *dn* | undefined | Authentication DN to connect to ldap server<sup>[2]</sup>, eg: `cn=Admin,dc=Test` |
 | LDAP_TEMPLATE_EXCLUDE_SYSTEM | *true/false* | false | Exclude the templates provided by PLA, and only present the templates in the `template/custom` directory |
 | LDAP_TEMPLATE_GIDNUMBER_START | *integer* | 1000 | When using the `=getNextNumber()` function in templates, start searching for available GIDs from this number |
